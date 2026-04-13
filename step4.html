@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forgive me?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="card card--step4">
+        <div class="sticker-wrap">
+          <picture>
+            <source
+              srcset="https://media.tenor.com/IjkcwEaDOZMAAAAl/please-please-don%27t-go.webp"
+              type="image/webp"
+            />
+            <img
+              src="https://media.tenor.com/IjkcwEaDOZMAAAAi/please-please-don%27t-go.gif"
+              alt="Please don&apos;t go"
+              width="370"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <p class="message">will you be able to forgive me</p>
+        <div class="choice-row">
+          <a class="continue" href="step5.html">Yes</a>
+          <button type="button" class="continue continue--no" id="step4-no">No</button>
+        </div>
+      </div>
+    </main>
+    <script>
+      (function () {
+        var noBtn = document.getElementById("step4-no");
+        if (!noBtn) return;
+        var layer = 30;
+
+        function offsetNearCenter() {
+          return {
+            x: Math.round((Math.random() - 0.5) * 140),
+            y: Math.round((Math.random() - 0.5) * 120),
+          };
+        }
+
+        function distance(a, b) {
+          var dx = a.x - b.x;
+          var dy = a.y - b.y;
+          return Math.sqrt(dx * dx + dy * dy);
+        }
+
+        noBtn.addEventListener("click", function () {
+          var o1 = offsetNearCenter();
+          var o2 = offsetNearCenter();
+          var tries = 0;
+          while (distance(o1, o2) < 56 && tries < 12) {
+            o2 = offsetNearCenter();
+            tries++;
+          }
+
+          [o1, o2].forEach(function (off) {
+            layer += 1;
+            var a = document.createElement("a");
+            a.href = "step5.html";
+            a.className = "continue extra-yes";
+            a.textContent = "Yes";
+            a.style.position = "fixed";
+            a.style.left = "50%";
+            a.style.top = "50%";
+            a.style.zIndex = String(layer);
+            a.style.transform =
+              "translate(calc(-50% + " + off.x + "px), calc(-50% + " + off.y + "px))";
+            document.body.appendChild(a);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

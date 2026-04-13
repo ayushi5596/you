@@ -1,0 +1,220 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Quicksand", system-ui, sans-serif;
+  background: linear-gradient(160deg, #ffb8d9 0%, #ffc8e4 35%, #ffe0f0 70%, #fff5f9 100%);
+  color: #5c3d4a;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.card {
+  width: min(100%, 420px);
+  text-align: center;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 4px 24px rgba(200, 100, 150, 0.15),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.sticker-wrap {
+  max-width: 280px;
+  margin: 0 auto 1.25rem;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ffe0f0;
+  box-shadow: 0 8px 28px rgba(180, 90, 130, 0.2);
+}
+
+.sticker-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.message {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1rem, 2.8vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+
+.continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  padding: 0.85rem 1.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, #e84d8a 0%, #f06292 50%, #f48fb1 100%);
+  border: none;
+  border-radius: 999px;
+  box-shadow:
+    0 4px 16px rgba(232, 77, 138, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.continue:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 24px rgba(232, 77, 138, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.4) inset;
+}
+
+.continue:active {
+  transform: translateY(0);
+}
+
+/* Step 3: text left, sticker right, Next under text */
+.card--step3 {
+  width: min(100%, 560px);
+  text-align: left;
+}
+
+.step3-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem 1.25rem;
+}
+
+.step3-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.message--step3 {
+  margin: 0 0 1.25rem;
+  text-align: left;
+}
+
+.sticker-wrap--side {
+  max-width: min(260px, 46vw);
+  margin: 0;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* Step 5: wider love sticker (landscape GIF) */
+.sticker-wrap--love {
+  max-width: min(400px, 68vw);
+}
+
+.card--step5 {
+  width: min(100%, 760px);
+}
+
+.card--step5 .message--step3 {
+  text-align: justify;
+  line-height: 1.65;
+}
+
+@media (max-width: 540px) {
+  .step3-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card--step3 {
+    text-align: center;
+  }
+
+  .message--step3 {
+    text-align: center;
+  }
+
+  .sticker-wrap--side {
+    max-width: min(280px, 78vw);
+  }
+}
+
+/* Step 4: forgive me — Yes / No */
+.card--step4 {
+  width: min(100%, 440px);
+}
+
+.choice-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.choice-row > .continue,
+.choice-row > .continue--no {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 200px;
+}
+
+.continue--no {
+  cursor: pointer;
+  border: none;
+  font: inherit;
+  background: linear-gradient(135deg, #8d7a85 0%, #a898a3 50%, #c4b5bd 100%);
+  box-shadow:
+    0 4px 16px rgba(80, 60, 70, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.25) inset;
+}
+
+.continue--no:hover {
+  box-shadow:
+    0 8px 24px rgba(80, 60, 70, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.3) inset;
+}
+
+.extra-yes {
+  animation: extra-yes-pop 0.4s ease-out both;
+}
+
+@keyframes extra-yes-pop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Step 6: larger flowers sticker */
+.card--step6 {
+  width: min(100%, 520px);
+}
+
+.sticker-wrap--step6 {
+  max-width: min(400px, 90vw);
+}
+
